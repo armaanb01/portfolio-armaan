@@ -128,44 +128,44 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))!important;padding
 const G = n => 'https://www.google.com/search?q=' + encodeURIComponent(n + ' adventskalender 2026');
 const I = h => 'https://www.instagram.com/' + h;
 // type|naam|wanneer|wat|link (leeg = zoeklink)
-const RAW = `web|999 Games|1 t/m 24 dec|Dagdeals op bordspellen, kortingscodes en winacties. Snel zijn loont.|
-web|Rituals|vanaf 1 dec|Elke dag iets nieuws: cadeau-ideeën en verrassingen.|
-web,app|Douglas|vanaf 1 dec|Dagelijks prijzen winnen, via de site of de app.|
-web|DHL|1 t/m 24 dec|Beantwoord elke dag een vraag en maak kans op sport- en eventprijzen.|
-web|Ranzijn|1 t/m 24 dec|Elke dag een flinke korting.|
-web|KRO-NCRV|1 t/m 24 dec|Dagelijkse verrassingen en prijzen van de omroep.|
-web|Marie-Stella-Maris|vanaf 1 dec|Gratis lid worden om mee te doen, je krijgt er ook korting bij.|
-web|Burger King|1 t/m 24 dec|Elke dag een nieuwe coupon.|
-web|Kwalitaria|1 t/m 24 dec|Gratis snacks en korting in je account. Claim op dezelfde dag, anders is hij weg.|
-web|NS|1 t/m 31 dec|Dagelijkse acties en kans op een jaar gratis reizen. Je hebt wel een NS-abonnement nodig.|
-web|Van der Valk|1 t/m 24 dec|Win hotelnachten, uitjes en zelfs een stedentrip.|
-web|Dr. Oetker|1 t/m 24 dec|Recepten, spelletjes en kans op prijzen.|
-web|Tripper|december|Dagelijkse deals op uitjes en hotels.|
-web|HiPP|2 t/m 24 dec|Dagelijkse vraag met prijzen voor ouders.|
-web|Kinepolis|vanaf 1 dec|Bioscoopkalender. Laat je gegevens achter voor een seintje.|
-web|EuroParcs|1 t/m 24 dec|Elke dag kortingen, aanbiedingen en winacties voor vakantieparken.|
-web|Univé|vanaf 1 dec|Adventsmarkt met acties achter de luiken en ornamenten sparen.|
-web|Mey|1 t/m 24 dec|Verrassingen, kortingen en loterijen met prijzen.|
-web|You Jump trampolinepark|1 t/m 24 dec|Open het vakje, vul het formulier in en check je mail.|
-web|The Padellers|1 t/m 26 dec|Giveaways, korting op je baan en extra PINK-punten.|
-web|Denksport|1 t/m 24 dec|Puzzelacties per mail, met prijzen en korting.|
-web|De Spelletjes Vrienden|1 t/m 24 dec|Elke dag een nieuwe bordspelaanbieding.|
+const RAW = `web|999 Games|1 t/m 24 dec|Dagdeals op bordspellen, kortingscodes en winacties. Snel zijn loont.|https://www.999games.nl/nieuws/adventskalender
+web|Rituals|vanaf 1 dec|Elke dag iets nieuws: cadeau-ideeën en verrassingen.|https://play.rituals.com/advent/
+web,app|Douglas|vanaf 1 dec|Dagelijks prijzen winnen, via de site of de app.|https://www.douglas.nl/nl/c/kerst/christmas-countdown/2424
+web|DHL|1 t/m 24 dec|Beantwoord elke dag een vraag en maak kans op sport- en eventprijzen.|https://inmotion.dhl/en/advent-calendar
+web|Ranzijn|1 t/m 24 dec|Elke dag een flinke korting.|https://www.ranzijn.nl/advent
+web|KRO-NCRV|1 t/m 24 dec|Dagelijkse verrassingen en prijzen van de omroep.|https://www.kro-ncrv.nl/advent
+web|Marie-Stella-Maris|vanaf 1 dec|Gratis lid worden om mee te doen, je krijgt er ook korting bij.|https://www.marie-stella-maris.com/pages/digital-advent-calendar
+web|Burger King|1 t/m 24 dec|Elke dag een nieuwe coupon.|https://www.burgerking.nl/
+web|Kwalitaria|1 t/m 24 dec|Gratis snacks en korting in je account. Claim op dezelfde dag, anders is hij weg.|https://www.kwalitaria.nl/adventskalender
+web|NS|1 t/m 31 dec|Dagelijkse acties en kans op een jaar gratis reizen. Je hebt wel een NS-abonnement nodig.|https://wintercity.ns.nl/
+web|Van der Valk|1 t/m 24 dec|Win hotelnachten, uitjes en zelfs een stedentrip.|https://valkadventskalender.nl/calender
+web|Dr. Oetker|1 t/m 24 dec|Recepten, spelletjes en kans op prijzen.|https://www.oetker.nl/adventskalender
+web|Tripper|december|Dagelijkse deals op uitjes en hotels.|https://www.tripper.nl/inspiratie/adventskalender
+web|HiPP|2 t/m 24 dec|Dagelijkse vraag met prijzen voor ouders.|https://www.hipp.nl/adventskalender/
+web|Kinepolis|vanaf 1 dec|Bioscoopkalender. Laat je gegevens achter voor een seintje.|https://kinepolis.nl/content/kinepolis-adventskalender/
+web|EuroParcs|1 t/m 24 dec|Elke dag kortingen, aanbiedingen en winacties voor vakantieparken.|https://www.europarcs.nl/europarcs-adventskalender
+web|Univé|vanaf 1 dec|Adventsmarkt met acties achter de luiken en ornamenten sparen.|https://www.unive.nl/inspiratie-en-voordeel/voordeel-van-samen/adventsmarkt
+web|Mey|1 t/m 24 dec|Verrassingen, kortingen en loterijen met prijzen.|https://www.mey.com/nl/adventskalender
+web|You Jump trampolinepark|1 t/m 24 dec|Open het vakje, vul het formulier in en check je mail.|https://www.trampolinepark.nl/nl/adventskalender
+web|The Padellers|1 t/m 26 dec|Giveaways, korting op je baan en extra PINK-punten.|https://www.thepadellers.nl/pink-adventkalender
+web|Denksport|1 t/m 24 dec|Puzzelacties per mail, met prijzen en korting.|https://www.denksport.com/adventskalender-2026
+web|De Spelletjes Vrienden|1 t/m 24 dec|Elke dag een nieuwe bordspelaanbieding.|https://despelletjesvrienden.nl/pages/de-spelletjes-vrienden-adventskalender
 web|Androidworld|1 t/m 24 dec|Op werkdagen om 15:00 een nieuwe techprijs, 24 uur de tijd.|https://androidworld.nl/aanbiedingen/androidworld-adventskalender-2026-het-overzicht/
-web|TechFi|1 dec t/m 1 jan|Groot giveaway-prijzenpakket. Nieuwsbriefinschrijving vereist.|
+web|TechFi|1 dec t/m 1 jan|Groot giveaway-prijzenpakket. Nieuwsbriefinschrijving vereist.|https://techfi.nl/
 web|PLUS|december|Dagelijkse prijsvragen in de PLUS-adventskalender.|https://www.plusonline.nl/plus-prijsvragen/adventskalender-2026/
-web|Intertoys|december|Online adventskalender met speelgoedacties.|
-web|MediaMarkt|december|Dagelijkse deals en acties.|
-web|FC Bayern|december|Adventskalender met fanprijzen.|
-web|Vakantiepiraten|december|Elke dag reisdeals en winacties.|
+web|Intertoys|december|Online adventskalender met speelgoedacties.|https://play.intertoys.nl/winnen
+web|MediaMarkt|december|Dagelijkse deals en acties.|https://www.mediamarkt.nl/nl/campaign/advents-kalender
+web|FC Bayern|december|Adventskalender met fanprijzen.|https://fcbayern.com/en/fans/advent-calendar/2026/overview
+web|Vakantiepiraten|december|Elke dag reisdeals en winacties.|https://highlights.vakantiepiraten.nl/adventskalender-2026-nl
 web|Libelle|december|Elke dag een winactie.|
-web|Susan Bijl|december|Online adventskalender.|
-web|Kamera Express|december|Dagelijkse fotodeals.|
-web|Flair|december|Elke dag een winactie.|
-web|Maashorst|december|Regionale adventskalender met prijzen.|
-web|Utrechtse Heuvelrug|december|Regionale adventskalender met prijzen.|
-web|De Markt van Groningen|december|Adventskalender van de Groningse markt.|
-web|Noord-Limburg|december|Regionale adventskalender met prijzen.|
-web|Volleybal|december|Volleybal-adventskalender.|
+web|Susan Bijl|december|Online adventskalender.|https://www.susanbijl.nl/nl
+web|Kamera Express|december|Dagelijkse fotodeals.|https://www.kamera-express.nl/pages/adventskalender-1
+web|Flair|december|Elke dag een winactie.|https://www.flair.nl/weggeefweken
+web|Maashorst|december|Regionale adventskalender met prijzen.|https://exploremaashorst.nl/maashorst-adventskalender
+web|Utrechtse Heuvelrug|december|Regionale adventskalender met prijzen.|https://www.opdeheuvelrug.nl/verken-de-heuvelrug/winter/adventskalender
+web|De Markt van Groningen|december|Adventskalender van de Groningse markt.|https://demarktvangroningen.nl/adventskalender/
+web|Noord-Limburg|december|Regionale adventskalender met prijzen.|https://www.in-noordlimburg.nl/nl/adventskalender-2026/deelnemen
+web|Volleybal|december|Volleybal-adventskalender.|https://dutch-volleyball-federation.campaign.playable.com/adventskalender-2026
 app|McDonald's|24 nov t/m 30 dec|Dagdeals in de app tot eind december. Zet meldingen aan!||1217507712~McDonald's
 app|HEMA|vanaf 1 dec|Dagelijks een cadeautje of deal.||660294353~HEMA
 app|Lidl|1 t/m 24 dec|Elke dag een verrassing in de Lidl Plus-app.||1238611143~Lidl Plus
@@ -182,8 +182,8 @@ app|Sky Radio|1 t/m 31 dec|Eindejaarskalender met dagelijks prijzen.||325929194~
 app|Postcodeloterij|1 t/m 31 dec|Elke dag een verrassing, houd je mailbox in de gaten.||6743859258~Postcode Loterij
 app|TVgids.nl|vanaf 1 dec|Winacties en kijktips. Meedoen kan alleen in de TVgids-app.||347571130~TVgids.nl
 app|La Redoute|december|Adventskalender in de app.||393136788~La Redoute
-ig|Bruna|1 t/m 24 dec|Om 12:00 een nieuwe winactie met spellen en boeken.|
-ig|Ziengs|1 t/m 24 dec|Elke dag kans op schoenen, beautyproducten en meer.|
+ig|Bruna|1 t/m 24 dec|Om 12:00 een nieuwe winactie met spellen en boeken.|https://www.bruna.nl/pagina/adventskalender
+ig|Ziengs|1 t/m 24 dec|Elke dag kans op schoenen, beautyproducten en meer.|https://www.ziengs.nl/inspiratie/feestelijk/adventskalender-2026/
 ig|Siebel Juweliers|1 t/m 31 dec|Hele maand sieraden winnen via hun posts.|siebeljuweliers
 ig|Relay|1 t/m 24 dec|Elke dag prijzen uit hun winkels.|Relay_NL
 ig|Babypark|1 t/m 31 dec|Elke dag een babyactie.|
@@ -192,7 +192,7 @@ ig|Albelli|december|Adventskalender-giveaway.|albelli_nl
 ig|Meyco Baby|december|Adventboom-winactie.|
 ig|Fairtrade NL|december|Adventskalender-giveaway.|
 ig|Center Parcs|december|Dagelijkse giveaways.|
-ig|Kek Mama|december|Dagelijkse giveaways.|
+ig|Kek Mama|december|Dagelijkse giveaways.|https://www.kekmama.nl/artikel/lifestyle/favorites/kekmama-adventskalender-2026-week1
 ig|Ticketmaster|december|Ticket-giveaways.|
 ig|a&o Hostels|december|Giveaways.|aohostels
 ig|Cricut|december|Knutselgiveaways.|cricut_nl
@@ -206,17 +206,17 @@ ig|Jamey|december|Giveaways.|jamey.nl
 ig|Mr. Sushi|december|Sushi-giveaways.|Mrsushinl
 ig|MSI Gaming|december|Gaming-giveaways.|msigaming_bnx
 ig|SillySanta|december|Giveaways.|sillysantaofficial
-ig|Velthof Diervoeders|december|Dierengiveaways.|
+ig|Velthof Diervoeders|december|Dierengiveaways.|https://velthofvoeders.nl/adventskalander
 ig|Rosewood Pet|december|Dierengiveaways.|rosewoodpetnl
 ig|Van der Velde in de Broeren|december|Giveaways.|vanderveldeindebroeren
 ig|Intersport|december|Sportgiveaways.|intersportnl
 ig|Esculaap|december|Giveaways.|esculaap_nl
 ig|The Style Mate|december|Giveaways.|the_stylemate
-ig|Schuurman Schoenen|december|Giveaways.|
+ig|Schuurman Schoenen|december|Giveaways.|https://www.facebook.com/SchuurmanSchoenen
 ig|Goliath Games|december|Spellen-giveaways.|goliathgamesnl
 ig|Taco Mundo|december|Giveaways.|tacomundonl
 ig|Lobbes|december|Speelgoedgiveaways.|lobbesnl
-ig|Electro World|december|Giveaways.|
+ig|Electro World|december|Giveaways.|https://www.facebook.com/ElectroWorldNL
 ig|Makro|december|Giveaways.|`;
 const L = {web:'Website',app:'App',ig:'Instagram'};
 const UA = navigator.userAgent || '';
@@ -250,7 +250,7 @@ function render() {
     <div class="when">${esc(x.w)}</div>
     <p>${esc(x.d)}</p>
     ${x.app ? `<p class="note">📱 Meedoen kan alleen in de app. Heb je hem al? Tik dan in de store op <b>Open</b>.</p>` : ''}
-    <div class="row"><a class="go" href="${esc(x.app ? appLink(x.app) : x.link)}" target="_blank" rel="noopener">${x.app ? (x.types.includes('web') ? 'Open de app' : 'Download of open de app') : x.types[0] === 'ig' ? 'Open Instagram' : 'Meedoen'}</a>
+    <div class="row"><a class="go" href="${esc(x.app ? appLink(x.app) : x.link)}" target="_blank" rel="noopener">${x.app ? (x.types.includes('web') ? 'Open de app' : 'Download of open de app') : /instagram\.com/.test(x.link) ? 'Open Instagram' : /facebook\.com/.test(x.link) ? 'Open Facebook' : 'Meedoen'}</a>
     <label class="chk"><input type="checkbox" data-id="${x.id}"${done[x.id] ? ' checked' : ''}> vandaag gedaan</label></div>
   </article>`).join('');
   document.getElementById('empty').hidden = rows.length > 0;

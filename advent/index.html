@@ -100,6 +100,7 @@ main{padding:clamp(20px,3vw,40px) max(5vw,16px) 40px;max-width:1240px;margin:0 a
 :root[data-theme=dark] .when{color:#ff6b81}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .when{color:#ff6b81}}
 .item p{margin:0;color:var(--mut);font-size:15px}
+.item .note{font-size:13px;background:light-dark(#eaf5ef,#14301f);color:var(--pine);border-radius:10px;padding:8px 10px;font-weight:600}
 .row{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:6px}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;text-decoration:none}
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--mut);cursor:pointer}
@@ -165,22 +166,22 @@ web|Utrechtse Heuvelrug|december|Regionale adventskalender met prijzen.|
 web|De Markt van Groningen|december|Adventskalender van de Groningse markt.|
 web|Noord-Limburg|december|Regionale adventskalender met prijzen.|
 web|Volleybal|december|Volleybal-adventskalender.|
-app|McDonald's|24 nov t/m 30 dec|Dagdeals in de app tot eind december. Zet meldingen aan!|
-app|HEMA|vanaf 1 dec|Dagelijks een cadeautje of deal.|
-app|Lidl|1 t/m 24 dec|Elke dag een verrassing in de Lidl Plus-app.|
-app|KPN|1 t/m 24 dec|Alleen voor KPN-klanten, met een auto als hoofdprijs.|
-app|Kruidvat|vanaf 7 dec|Adventskalender in de Kruidvat-app.|
-app|DekaMarkt|vanaf 10 dec|Elke dag producten winnen.|
-app|Wehkamp|3 t/m 24 dec|Deals en winacties die je alleen in de app vindt.|
-app|Intratuin|t/m 24 dec|Winacties en aanbiedingen, aanmelden via Intratuin Extra.|
-app|Holland & Barrett|1 t/m 24 dec|Dagelijks een deal of winactie en een grote hoofdprijs.|
-app|9292|1 t/m 24 dec|Op weekdagen een cadeautje openen in de reisapp.|
-app|Jeans Centre|1 t/m 24 dec|Dagelijks voordeel, en korting als je de app nieuw downloadt.|
-app|Amsterdam The Style Outlets|1 t/m 24 dec|Speel een spelletje, spaar winkeltegoed en win merkprijzen.|
-app|Sky Radio|1 t/m 31 dec|Eindejaarskalender met dagelijks prijzen.|
-app|Postcodeloterij|1 t/m 31 dec|Elke dag een verrassing, houd je mailbox in de gaten.|
-app|TVgids.nl|vanaf 1 dec|Winacties en kijktips. Meedoen kan alleen in de TVgids-app.|
-app|La Redoute|december|Adventskalender in de app.|
+app|McDonald's|24 nov t/m 30 dec|Dagdeals in de app tot eind december. Zet meldingen aan!||1217507712~McDonald's
+app|HEMA|vanaf 1 dec|Dagelijks een cadeautje of deal.||660294353~HEMA
+app|Lidl|1 t/m 24 dec|Elke dag een verrassing in de Lidl Plus-app.||1238611143~Lidl Plus
+app|KPN|1 t/m 24 dec|Alleen voor KPN-klanten, met een auto als hoofdprijs.||521093471~MijnKPN
+app|Kruidvat|vanaf 7 dec|Adventskalender in de Kruidvat-app.||531631058~Kruidvat
+app|DekaMarkt|vanaf 10 dec|Elke dag producten winnen.||6452725116~DekaMarkt
+app|Wehkamp|3 t/m 24 dec|Deals en winacties die je alleen in de app vindt.||610418370~Wehkamp
+app|Intratuin|t/m 24 dec|Winacties en aanbiedingen, aanmelden via Intratuin Extra.||1479674177~Intratuin
+app|Holland & Barrett|1 t/m 24 dec|Dagelijks een deal of winactie en een grote hoofdprijs.||947298527~Holland & Barrett
+app|9292|1 t/m 24 dec|Op weekdagen een cadeautje openen in de reisapp.||556557690~9292
+app|Jeans Centre|1 t/m 24 dec|Dagelijks voordeel, en korting als je de app nieuw downloadt.||~Jeans Centre
+app|Amsterdam The Style Outlets|1 t/m 24 dec|Speel een spelletje, spaar winkeltegoed en win merkprijzen.||577424074~The Style Outlets
+app|Sky Radio|1 t/m 31 dec|Eindejaarskalender met dagelijks prijzen.||325929194~Sky Radio
+app|Postcodeloterij|1 t/m 31 dec|Elke dag een verrassing, houd je mailbox in de gaten.||6743859258~Postcode Loterij
+app|TVgids.nl|vanaf 1 dec|Winacties en kijktips. Meedoen kan alleen in de TVgids-app.||347571130~TVgids.nl
+app|La Redoute|december|Adventskalender in de app.||393136788~La Redoute
 ig|Bruna|1 t/m 24 dec|Om 12:00 een nieuwe winactie met spellen en boeken.|
 ig|Ziengs|1 t/m 24 dec|Elke dag kans op schoenen, beautyproducten en meer.|
 ig|Siebel Juweliers|1 t/m 31 dec|Hele maand sieraden winnen via hun posts.|siebeljuweliers
@@ -218,13 +219,23 @@ ig|Lobbes|december|Speelgoedgiveaways.|lobbesnl
 ig|Electro World|december|Giveaways.|
 ig|Makro|december|Giveaways.|`;
 const L = {web:'Website',app:'App',ig:'Instagram'};
+const UA = navigator.userAgent || '';
+const IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const AND = /Android/.test(UA);
+const appLink = a => {
+  if (AND || (!IOS && !a.aid)) return 'https://play.google.com/store/search?q=' + encodeURIComponent(a.pq) + '&c=apps';
+  if (a.aid) return 'https://apps.apple.com/nl/app/id' + a.aid;
+  return 'https://apps.apple.com/nl/search?term=' + encodeURIComponent(a.pq);
+};
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const data = RAW.split('\n').map((l, i) => {
-  const [t, n, w, d, u] = l.split('|');
+  const [t, n, w, d, u, ap] = l.split('|');
   const types = t.split(',');
   let link = G(n);
   if (u) link = u.startsWith('http') ? u : I(u);
-  return {id: 'k' + n.replace(/\W/g,''), types, n, w, d, link};
+  let app = null;
+  if (ap) { const [aid, pq] = ap.split('~'); app = {aid, pq}; }
+  return {id: 'k' + n.replace(/\W/g,''), types, n, w, d, link, app};
 }).sort((a, b) => a.n.localeCompare(b.n, 'nl'));
 let done = {};
 try { done = JSON.parse(localStorage.getItem('adv-done') || '{}'); } catch (e) {}
@@ -238,7 +249,8 @@ function render() {
     <div class="top"><h3>${esc(x.n)}</h3><span>${x.types.map(t => `<span class="tag ${t}">${L[t]}</span>`).join(' ')}</span></div>
     <div class="when">${esc(x.w)}</div>
     <p>${esc(x.d)}</p>
-    <div class="row"><a class="go" href="${esc(x.link)}" target="_blank" rel="noopener">${x.types[0] === 'ig' ? 'Open Instagram' : 'Meedoen'}</a>
+    ${x.app ? `<p class="note">📱 Meedoen kan alleen in de app. Heb je hem al? Tik dan in de store op <b>Open</b>.</p>` : ''}
+    <div class="row"><a class="go" href="${esc(x.app ? appLink(x.app) : x.link)}" target="_blank" rel="noopener">${x.app ? (x.types.includes('web') ? 'Open de app' : 'Download of open de app') : x.types[0] === 'ig' ? 'Open Instagram' : 'Meedoen'}</a>
     <label class="chk"><input type="checkbox" data-id="${x.id}"${done[x.id] ? ' checked' : ''}> vandaag gedaan</label></div>
   </article>`).join('');
   document.getElementById('empty').hidden = rows.length > 0;
